@@ -1,0 +1,10 @@
+{
+  "optimal_threshold": 0.24,
+  "default_threshold": 0.5,
+  "validation_f1_at_optimal": 0.4383,
+  "validation_f1_at_default": 0.2712,
+  "risk_levels": {
+    "low_max": 0.3,
+    "medium_max": 0.6
+  }
+}
