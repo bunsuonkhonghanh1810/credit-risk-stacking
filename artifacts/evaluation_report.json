@@ -5,42 +5,42 @@
     "test_positive_rate": 0.0668
   },
   "threshold_tuning": {
-    "optimal_threshold": 0.24,
+    "optimal_threshold": 0.22,
     "validation_default": {
       "threshold": 0.5,
-      "accuracy": 0.9364,
-      "precision": 0.5808,
-      "recall": 0.1769,
-      "f1_score": 0.2712,
-      "roc_auc": 0.8696,
-      "pr_auc": 0.3946,
+      "accuracy": 0.9358,
+      "precision": 0.5891,
+      "recall": 0.1297,
+      "f1_score": 0.2125,
+      "roc_auc": 0.865,
+      "pr_auc": 0.3832,
       "confusion_matrix": [
         [
-          20804,
-          192
+          20860,
+          136
         ],
         [
-          1238,
-          266
+          1309,
+          195
         ]
       ]
     },
     "validation_tuned": {
-      "threshold": 0.24,
-      "accuracy": 0.9084,
-      "precision": 0.3714,
-      "recall": 0.5346,
-      "f1_score": 0.4383,
-      "roc_auc": 0.8696,
-      "pr_auc": 0.3946,
+      "threshold": 0.22,
+      "accuracy": 0.913,
+      "precision": 0.3838,
+      "recall": 0.4987,
+      "f1_score": 0.4338,
+      "roc_auc": 0.865,
+      "pr_auc": 0.3832,
       "confusion_matrix": [
         [
-          19635,
-          1361
+          19792,
+          1204
         ],
         [
-          700,
-          804
+          754,
+          750
         ]
       ]
     }
@@ -48,58 +48,58 @@
   "ablation_study": {
     "raw_stacking_default_threshold": {
       "threshold": 0.5,
-      "accuracy": 0.937,
-      "precision": 0.6265,
-      "recall": 0.1416,
-      "f1_score": 0.231,
-      "roc_auc": 0.8702,
-      "pr_auc": 0.3981,
+      "accuracy": 0.9368,
+      "precision": 0.5918,
+      "recall": 0.1735,
+      "f1_score": 0.2684,
+      "roc_auc": 0.8408,
+      "pr_auc": 0.3619,
       "confusion_matrix": [
         [
-          20869,
-          127
+          20816,
+          180
         ],
         [
-          1291,
-          213
+          1243,
+          261
         ]
       ]
     },
     "preprocessed_fe_stacking_default_threshold": {
       "threshold": 0.5,
-      "accuracy": 0.9368,
-      "precision": 0.599,
-      "recall": 0.1669,
-      "f1_score": 0.2611,
-      "roc_auc": 0.8704,
-      "pr_auc": 0.3985,
+      "accuracy": 0.9359,
+      "precision": 0.6013,
+      "recall": 0.1223,
+      "f1_score": 0.2033,
+      "roc_auc": 0.8653,
+      "pr_auc": 0.3869,
       "confusion_matrix": [
         [
-          20828,
-          168
+          20874,
+          122
         ],
         [
-          1253,
-          251
+          1320,
+          184
         ]
       ]
     },
     "preprocessed_fe_stacking_tuned_threshold": {
-      "threshold": 0.24,
-      "accuracy": 0.9082,
-      "precision": 0.3709,
-      "recall": 0.5359,
-      "f1_score": 0.4384,
-      "roc_auc": 0.8704,
-      "pr_auc": 0.3985,
+      "threshold": 0.22,
+      "accuracy": 0.9151,
+      "precision": 0.392,
+      "recall": 0.4914,
+      "f1_score": 0.4361,
+      "roc_auc": 0.8653,
+      "pr_auc": 0.3869,
       "confusion_matrix": [
         [
-          19629,
-          1367
+          19850,
+          1146
         ],
         [
-          698,
-          806
+          765,
+          739
         ]
       ]
     }
@@ -107,20 +107,20 @@
   "component_vs_stacking": {
     "decision_tree": {
       "threshold": 0.5,
-      "accuracy": 0.7716,
-      "precision": 0.1982,
-      "recall": 0.7939,
-      "f1_score": 0.3173,
-      "roc_auc": 0.8574,
-      "pr_auc": 0.371,
+      "accuracy": 0.8088,
+      "precision": 0.2201,
+      "recall": 0.7314,
+      "f1_score": 0.3384,
+      "roc_auc": 0.8438,
+      "pr_auc": 0.3498,
       "confusion_matrix": [
         [
-          16167,
-          4829
+          17099,
+          3897
         ],
         [
-          310,
-          1194
+          404,
+          1100
         ]
       ]
     },
@@ -131,7 +131,7 @@
       "recall": 0.6144,
       "f1_score": 0.3874,
       "roc_auc": 0.8493,
-      "pr_auc": 0.3456,
+      "pr_auc": 0.346,
       "confusion_matrix": [
         [
           18654,
@@ -145,77 +145,77 @@
     },
     "svm": {
       "threshold": 0.5,
-      "accuracy": 0.9344,
-      "precision": 0.5565,
-      "recall": 0.0918,
-      "f1_score": 0.1575,
-      "roc_auc": 0.8583,
-      "pr_auc": 0.3598,
+      "accuracy": 0.9334,
+      "precision": 0.8571,
+      "recall": 0.004,
+      "f1_score": 0.0079,
+      "roc_auc": 0.8521,
+      "pr_auc": 0.3634,
       "confusion_matrix": [
         [
-          20886,
-          110
+          20995,
+          1
         ],
         [
-          1366,
-          138
+          1498,
+          6
         ]
       ]
     },
     "xgboost": {
       "threshold": 0.5,
-      "accuracy": 0.7968,
-      "precision": 0.2166,
-      "recall": 0.7793,
-      "f1_score": 0.339,
-      "roc_auc": 0.871,
-      "pr_auc": 0.4043,
+      "accuracy": 0.8311,
+      "precision": 0.2284,
+      "recall": 0.6423,
+      "f1_score": 0.337,
+      "roc_auc": 0.7844,
+      "pr_auc": 0.2921,
       "confusion_matrix": [
         [
-          16757,
-          4239
+          17733,
+          3263
         ],
         [
-          332,
-          1172
+          538,
+          966
         ]
       ]
     },
     "stacking_ensemble_default_threshold": {
       "threshold": 0.5,
-      "accuracy": 0.9368,
-      "precision": 0.599,
-      "recall": 0.1669,
-      "f1_score": 0.2611,
-      "roc_auc": 0.8704,
-      "pr_auc": 0.3985,
+      "accuracy": 0.9359,
+      "precision": 0.6013,
+      "recall": 0.1223,
+      "f1_score": 0.2033,
+      "roc_auc": 0.8653,
+      "pr_auc": 0.3869,
       "confusion_matrix": [
         [
-          20828,
-          168
+          20874,
+          122
         ],
         [
-          1253,
-          251
+          1320,
+          184
         ]
       ]
     },
     "stacking_ensemble_tuned_threshold": {
-      "threshold": 0.24,
-      "accuracy": 0.9082,
-      "precision": 0.3709,
-      "recall": 0.5359,
-      "f1_score": 0.4384,
-      "roc_auc": 0.8704,
-      "pr_auc": 0.3985,
+      "threshold": 0.22,
+      "accuracy": 0.9151,
+      "precision": 0.392,
+      "recall": 0.4914,
+      "f1_score": 0.4361,
+      "roc_auc": 0.8653,
+      "pr_auc": 0.3869,
       "confusion_matrix": [
         [
-          19629,
-          1367
+          19850,
+          1146
         ],
         [
-          698,
-          806
+          765,
+          739
         ]
       ]
     }

@@ -1,13 +1,14 @@
-from sklearn.calibration import CalibratedClassifierCV
 from sklearn.ensemble import StackingClassifier
-from sklearn.naive_bayes import GaussianNB
-from sklearn.neural_network import MLPClassifier
 from sklearn.pipeline import Pipeline
-from sklearn.svm import LinearSVC
-from sklearn.tree import DecisionTreeClassifier
-from xgboost import XGBClassifier
 
 from src.config import CV_FOLDS, RANDOM_STATE
+from src.custom_models import (
+    CustomDecisionTree,
+    CustomGaussianNB,
+    CustomLinearSVM,
+    CustomMLP,
+    CustomXGBoost,
+)
 from src.feature_engineering import CreditFeatureEngineer
 from src.preprocessing import (
     build_raw_scaled_preprocessor,
@@ -35,7 +36,7 @@ def build_stacking_pipeline(scale_pos_weight=1.0, use_feature_engineering=True):
             ("preprocessor", tree_prep_dt),
             (
                 "classifier",
-                DecisionTreeClassifier(
+                CustomDecisionTree(
                     max_depth=6,
                     min_samples_leaf=50,
                     class_weight="balanced",
@@ -48,7 +49,7 @@ def build_stacking_pipeline(scale_pos_weight=1.0, use_feature_engineering=True):
     nb_pipe = Pipeline(
         steps=[
             ("preprocessor", scaled_prep_nb),
-            ("classifier", GaussianNB()),
+            ("classifier", CustomGaussianNB()),
         ]
     )
 
@@ -57,14 +58,10 @@ def build_stacking_pipeline(scale_pos_weight=1.0, use_feature_engineering=True):
             ("preprocessor", scaled_prep_svm),
             (
                 "classifier",
-                CalibratedClassifierCV(
-                    estimator=LinearSVC(
-                        class_weight="balanced",
-                        random_state=RANDOM_STATE,
-                        max_iter=2000,
-                    ),
-                    cv=3,
-                    method="sigmoid",
+                CustomLinearSVM(
+                    class_weight="balanced",
+                    max_iter=2000,
+                    random_state=RANDOM_STATE,
                 ),
             ),
         ]
@@ -75,16 +72,14 @@ def build_stacking_pipeline(scale_pos_weight=1.0, use_feature_engineering=True):
             ("preprocessor", tree_prep_xgb),
             (
                 "classifier",
-                XGBClassifier(
+                CustomXGBoost(
                     n_estimators=200,
                     max_depth=4,
                     learning_rate=0.05,
                     subsample=0.8,
                     colsample_bytree=0.8,
                     scale_pos_weight=scale_pos_weight,
-                    eval_metric="logloss",
                     random_state=RANDOM_STATE,
-                    n_jobs=-1,
                 ),
             ),
         ]
@@ -97,9 +92,8 @@ def build_stacking_pipeline(scale_pos_weight=1.0, use_feature_engineering=True):
         ("xgboost", xgb_pipe),
     ]
 
-    meta_model = MLPClassifier(
+    meta_model = CustomMLP(
         hidden_layer_sizes=(16, 8),
-        activation="relu",
         max_iter=300,
         early_stopping=True,
         random_state=RANDOM_STATE,
